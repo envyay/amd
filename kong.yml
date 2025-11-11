@@ -1,0 +1,28 @@
+﻿_format_version: "3.0"
+
+services:
+  - name: url-shortener-service
+    url: http://url-shortener:8080
+    routes:
+      - name: shortener-route
+        paths:
+          - /shortener
+        strip_path: true
+    plugins:
+      - name: rate-limiting
+        config: 
+          second: 4
+          policy: local
+
+  - name: user-service
+    url: http://user-service:8080
+    routes:
+      - name: user-route
+        paths:
+          - /user
+        strip_path: true
+    plugins:
+      - name: rate-limiting
+        config:
+          second: 4
+          policy: local

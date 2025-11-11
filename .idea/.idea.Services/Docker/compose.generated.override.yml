@@ -1,0 +1,42 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  url-shortener:
+    build:
+      context: "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener"
+      dockerfile: "URLShortener/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net9.0/URLShortener.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_STATICWEBASSETS: "/app/bin/Debug/net9.0/URLShortener.staticwebassets.runtime.CT.json"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "urlshortener:dev"
+    ports: []
+    volumes:
+    - "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener\\URLShortener:/app:rw"
+    - "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener:/src:rw"
+    - "C:\\Users\\ADMIN\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  user-service:
+    build:
+      context: "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener"
+      dockerfile: "UserService/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net9.0/UserService.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_STATICWEBASSETS: "/app/bin/Debug/net9.0/UserService.staticwebassets.runtime.CT.json"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "userservice:dev"
+    ports: []
+    volumes:
+    - "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener\\UserService:/app:rw"
+    - "C:\\Users\\ADMIN\\Documents\\Microservice\\WebApp\\URLShortener:/src:rw"
+    - "C:\\Users\\ADMIN\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"

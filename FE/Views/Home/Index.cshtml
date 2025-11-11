@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<div class="header">
+    <h1>🔗 URL Shortener</h1>
+    <p>Make your links shorter and easier to share</p>
+</div>
+
+<form asp-controller="Auth" asp-action="ShortUrl" method="post" class="url-form">
+    <div class="input-group">
+        <label for="long-url">Enter your long URL</label>
+        <input type="url"
+               id="long-url"
+               name="url"
+               placeholder="https://example.com/very/long/url/here"
+               required/>
+    </div>
+
+    <button type="submit" class="btn">Shorten URL</button>
+</form>
+
+@if (TempData["code"] != null)
+{
+    var url = $"http://localhost:8000/shortener/api/ShortUrl/{TempData["code"]}";
+    <div class="result-section active" id="result-section">
+        <h3>✅ Your shortened URL is ready!</h3>
+        <div class="shortened-url">
+            <input type="text"
+                   id="short-url"
+                   value="@url"
+                   readonly/>
+            <button class="copy-btn" onclick="copyUrl(event)">Copy</button>
+        </div>
+    </div>
+}
+
+<div id="qrcode"></div>
+
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('login-modal')">&times;</span>
+        <h2>Login</h2>
+        <form asp-controller="Auth" asp-action="Login" method="post" class="auth-form">
+            <div class="input-group">
+                <label for="login-email">Email</label>
+                <input type="email"
+                       id="login-email"
+                       name="email"
+                       placeholder="your@email.com"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="login-password">Password</label>
+                <input type="password"
+                       id="login-password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="#" onclick="switchModal('login-modal', 'register-modal')">Register here</a>
+        </p>
+    </div>
+</div>
+
+<!-- Register Modal -->
+<div id="register-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('register-modal')">&times;</span>
+        <h2>Register</h2>
+        <form asp-controller="Auth" asp-action="Register" method="post" class="auth-form">
+            <div class="input-group">
+                <label for="register-name">Full Name</label>
+                <input type="text"
+                       id="register-name"
+                       name="fullName"
+                       placeholder="John Doe"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="register-email">Email</label>
+                <input type="email"
+                       id="register-email"
+                       name="email"
+                       placeholder="your@email.com"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="register-password">Password</label>
+                <input type="password"
+                       id="register-password"
+                       name="password"
+                       placeholder="Create a password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <p class="auth-switch">
+            Already have an account?
+            <a href="#" onclick="switchModal('register-modal', 'login-modal')">Login here</a>
+        </p>
+    </div>
+</div>
+
+@if (TempData["code"] != null)
+{
+    var url = $"http://192.168.1.246:8000/shortener/api/ShortUrl/{TempData["code"]}";
+    <script type="text/javascript">
+        const url = "@url";
+        genQRCode(url);
+    </script>
+}

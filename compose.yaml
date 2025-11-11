@@ -1,0 +1,83 @@
+﻿services:
+  user-service:
+    container_name: user-service
+    image: userservice
+    build:
+      context: .
+      dockerfile: UserService/Dockerfile
+    ports:
+      - "2000:8080"
+    networks:
+      - server-network
+    depends_on:
+      - sql-server
+
+  url-shortener:
+    container_name: url-shortener
+    image: urlshortener
+    build:
+      context: .
+      dockerfile: URLShortener/Dockerfile
+    ports:
+      - "3000:8080"
+    networks:
+      - server-network
+    depends_on:
+      - sql-server
+  
+  front-end:
+    container_name: front-end
+    image: frontend
+    build:
+      context: .
+      dockerfile: FE/Dockerfile
+    ports:
+      - "4000:8080"
+    networks:
+      - server-network
+    depends_on:
+      - user-service
+      - url-shortener
+
+  sql-server:
+    container_name: sql-server
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: always
+    environment:
+      SA_PASSWORD: "Admin@123456"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1000:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    networks:
+      - server-network
+  
+  kong:
+    image: kong:latest
+    container_name: kong
+    restart: always
+    environment:
+      KONG_DATABASE: "off"   # Chạy ở chế độ DB-less
+      KONG_DECLARATIVE_CONFIG: "/etc/kong/kong.yml"
+      KONG_PROXY_ACCESS_LOG: "/dev/stdout"
+      KONG_ADMIN_ACCESS_LOG: "/dev/stdout"
+      KONG_PROXY_ERROR_LOG: "/dev/stderr"
+      KONG_ADMIN_ERROR_LOG: "/dev/stderr"
+      KONG_PROXY_LISTEN: "0.0.0.0:8000"
+      KONG_ADMIN_LISTEN: "0.0.0.0:8001"
+    volumes:
+      - ./kong.yml:/etc/kong/kong.yml
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    networks:
+      - server-network
+      
+
+volumes:
+  sql_data:
+    
+networks:
+  server-network:
+    driver: bridge
